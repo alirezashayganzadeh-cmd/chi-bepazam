@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ff765e">
+<link rel="manifest" href="manifest.webmanifest">
+<title>چی بپزم؟</title>
+<style>
+:root{--bg:#fffaf3;--card:#fff;--text:#332b2b;--muted:#8b8080;--accent:#f36d57;--accent2:#ffb15c;--green:#5b9d55;--line:#eee3d9}
+*{box-sizing:border-box}body{margin:0;background:#eeeae5;color:var(--text);font-family:Tahoma,Arial,sans-serif}
+.app{max-width:460px;min-height:100vh;margin:auto;background:var(--bg);padding-bottom:84px}
+.top{padding:18px 18px 8px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;background:#fffaf3ee;backdrop-filter:blur(10px);z-index:5}
+.brand{display:flex;align-items:center;gap:9px;font-size:21px;font-weight:900}.brand img{width:38px;height:38px;border-radius:11px;object-fit:cover}
+.iconbtn{border:0;background:#fff;border:1px solid var(--line);width:40px;height:40px;border-radius:14px;font-size:18px}
+main{padding:8px 18px}.hero{padding:16px 0 6px}.hero h1{font-size:27px;margin:0 0 7px}.hero p{margin:0;color:var(--muted);font-size:13px;line-height:1.8}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:15px;margin:13px 0;box-shadow:0 7px 24px #8d6f5b0c}
+.label{font-weight:900;font-size:14px;margin-bottom:12px}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.food{border:1px solid var(--line);background:#fff;border-radius:15px;padding:9px 3px;font-size:11px;min-height:69px}.food b{display:block;font-size:24px;margin-bottom:4px}.food.on{border:2px solid var(--accent);background:#fff3ef}
+.row{display:flex;gap:8px}.choice{flex:1;border:1px solid var(--line);background:#fff;border-radius:14px;padding:11px 5px;font-size:11px}.choice.on{border:2px solid var(--accent);background:#fff3ef;font-weight:800}
+.counter{display:flex;align-items:center;justify-content:center;gap:20px}.counter button{width:40px;height:40px;border:0;border-radius:50%;background:#f5eee7;font-size:22px}.num{font-size:19px;font-weight:900;min-width:60px;text-align:center}
+.primary{width:100%;border:0;border-radius:17px;padding:16px;background:linear-gradient(135deg,var(--accent),#ff8a61);color:white;font-weight:900;font-size:15px;box-shadow:0 10px 22px #f36d5730}
+.secondary{width:100%;border:1px dashed #d8c8bc;border-radius:15px;padding:12px;background:#fff;font-size:12px;margin-top:9px}
+.nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);max-width:460px;width:100%;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:9px 8px calc(9px + env(safe-area-inset-bottom));z-index:10}
+.nav button{border:0;background:none;color:#8b8080;font-size:10px}.nav button.active{color:var(--accent);font-weight:900}.nav span{display:block;font-size:21px;margin-bottom:3px}
+.sectionTitle{display:flex;justify-content:space-between;align-items:center;margin:16px 0 8px}.sectionTitle h2{font-size:18px;margin:0}.link{border:0;background:none;color:var(--accent);font-size:11px}
+.recipe{display:flex;gap:12px;padding:12px;border:1px solid var(--line);border-radius:18px;background:#fff;margin:9px 0}.pic{width:74px;height:74px;border-radius:15px;background:#fff0e8;display:grid;place-items:center;font-size:39px;flex:none}.recipe b{font-size:14px}.meta{font-size:10px;color:var(--muted);margin:7px 0}.tag{display:inline-block;font-size:9px;background:#eef7eb;color:#477e42;border-radius:8px;padding:4px 7px}.heart{margin-right:auto;border:0;background:none;font-size:18px}
+.hidden{display:none}.back{border:0;background:none;font-size:22px}.step{display:flex;gap:10px;margin:11px 0}.stepno{min-width:30px;height:30px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;font-weight:900}.steptext{font-size:12px;line-height:2}.empty{text-align:center;padding:35px 10px;color:var(--muted)}
+input{width:100%;padding:13px;border:1px solid var(--line);border-radius:13px;background:#fff;font:inherit;font-size:12px}
+</style>
+</head>
+<body><div class="app">
+<header class="top"><div class="brand"><img src="assets/logo.png">چی بپزم؟</div><button class="iconbtn" onclick="showTab('favorites')">♡</button></header>
+<main id="screen"></main>
+<nav class="nav">
+<button id="n-home" onclick="showTab('home')"><span>🏠</span>خانه</button>
+<button id="n-search" onclick="showTab('search')"><span>🔎</span>جستجو</button>
+<button id="n-fav" onclick="showTab('favorites')"><span>❤️</span>علاقه‌مندی</button>
+<button id="n-shop" onclick="showTab('shopping')"><span>🛒</span>خرید</button>
+</nav></div>
+<script>
+const foods=[["🍗","مرغ"],["🥩","گوشت"],["🥚","تخم‌مرغ"],["🥔","سیب‌زمینی"],["🍅","گوجه"],["🧅","پیاز"],["🍚","برنج"],["🍝","ماکارونی"],["🫘","حبوبات"],["🧀","پنیر"],["🥛","شیر"],["🥬","سبزی"]];
+const recipes=[
+{name:"مرغ تابه‌ای با سیب‌زمینی",e:"🍗",time:30,diff:"آسان",cost:"اقتصادی",ing:["مرغ","سیب‌زمینی","پیاز","روغن","نمک","ادویه"],tags:["مرغ","سیب‌زمینی","پیاز"],steps:["مرغ را به قطعات مناسب خرد کنید.","پیاز را تفت دهید و مرغ را اضافه کنید.","سیب‌زمینی را اضافه کرده و ادویه بزنید.","درِ تابه را بگذارید تا کاملاً بپزد.","با نان یا برنج سرو کنید."]},
+{name:"کوکو سیب‌زمینی",e:"🥔",time:30,diff:"آسان",cost:"اقتصادی",ing:["سیب‌زمینی","تخم‌مرغ","پیاز","نمک","ادویه","روغن"],tags:["سیب‌زمینی","تخم‌مرغ"],steps:["سیب‌زمینی پخته را له کنید.","تخم‌مرغ، پیاز و ادویه را مخلوط کنید.","مواد را به شکل کوکو درآورید.","دو طرف کوکو را طلایی کنید.","داغ سرو کنید."]},
+{name:"املت گوجه و تخم‌مرغ",e:"🍳",time:15,diff:"خیلی آسان",cost:"اقتصادی",ing:["تخم‌مرغ","گوجه","پیاز","روغن","نمک"],tags:["تخم‌مرغ","گوجه"],steps:["گوجه و پیاز را خرد کنید.","پیاز را کمی تفت دهید و گوجه را اضافه کنید.","اجازه دهید آب گوجه کم شود.","تخم‌مرغ‌ها را اضافه کنید و هم بزنید.","پس از پخت سرو کنید."]},
+{name:"ماکارونی با گوشت",e:"🍝",time:45,diff:"متوسط",cost:"متوسط",ing:["ماکارونی","گوشت","پیاز","رب","ادویه"],tags:["ماکارونی","گوشت"],steps:["پیاز و گوشت را تفت دهید.","رب و ادویه را اضافه کنید.","ماکارونی را جداگانه بجوشانید.","مواد را مخلوط کنید و دم بگذارید.","پس از دم کشیدن سرو کنید."]},
+{name:"عدس‌پلو ساده",e:"🍚",time:50,diff:"متوسط",cost:"اقتصادی",ing:["برنج","حبوبات","پیاز","ادویه"],tags:["برنج","حبوبات"],steps:["عدس را بپزید.","برنج را آبکش کنید.","عدس و برنج را لایه‌لایه داخل قابلمه بریزید.","پیاز داغ و ادویه اضافه کنید.","غذا را دم کنید و سرو نمایید."]}
+];
+let selected=new Set(JSON.parse(localStorage.getItem("selected")||"[]")),people=+localStorage.getItem("people")||2,time=+localStorage.getItem("time")||30;
+let favorites=new Set(JSON.parse(localStorage.getItem("favorites")||"[]")), shopping=new Set(JSON.parse(localStorage.getItem("shopping")||"[]"));
+function save(){localStorage.setItem("selected",JSON.stringify([...selected]));localStorage.setItem("people",people);localStorage.setItem("time",time);localStorage.setItem("favorites",JSON.stringify([...favorites]));localStorage.setItem("shopping",JSON.stringify([...shopping]))}
+function showTab(tab){document.querySelectorAll(".nav button").forEach(x=>x.classList.remove("active"));let id={home:"n-home",search:"n-search",favorites:"n-fav",shopping:"n-shop"}[tab];document.getElementById(id).classList.add("active");({home,search,favorites,shopping}[tab])()}
+function home(){screen.innerHTML=`<div class="hero"><h1>امشب چی بپزم؟ 🍳</h1><p>بگو چه چیزهایی توی خونه داری؛ ما چند غذای مناسب برات پیدا می‌کنیم.</p></div>
+<div class="card"><div class="label">🧊 چی توی خونه داری؟</div><div class="grid">${foods.map(f=>`<button class="food ${selected.has(f[1])?"on":""}" onclick="toggleFood('${f[1]}')"><b>${f[0]}</b>${f[1]}</button>`).join("")}</div>
+<button class="secondary" onclick="alert('در نسخه بعد، عکس یخچال را می‌گیریم و مواد را خودکار تشخیص می‌دهیم 📸')">📸 از یخچالم عکس بگیر</button></div>
+<div class="card"><div class="label">👨‍👩‍👧 چند نفر هستید؟</div><div class="counter"><button onclick="people=Math.max(1,people-1);save();home()">−</button><div class="num">${people} نفر</div><button onclick="people=Math.min(10,people+1);save();home()">+</button></div></div>
+<div class="card"><div class="label">⏱️ چقدر وقت داری؟</div><div class="row">${[[15,"⚡ ۱۵ دقیقه"],[30,"🕐 ۳۰ دقیقه"],[60,"🐢 مهم نیست"]].map(x=>`<button class="choice ${time==x[0]?"on":""}" onclick="time=${x[0]};save();home()">${x[1]}</button>`).join("")}</div></div>
+<button class="primary" onclick="suggest()">🍽️ ببینم چی میشه پخت!</button>`}
+function toggleFood(x){selected.has(x)?selected.delete(x):selected.add(x);save();home()}
+function suggest(){if(!selected.size){alert("حداقل یک ماده غذایی انتخاب کن 😊");return}let list=ranked();renderResults(list)}
+function ranked(){return recipes.map(r=>{let score=r.tags.filter(x=>selected.has(x)).length*10;score+=r.time<=time||time==60?5:0;return {r,score}}).sort((a,b)=>b.score-a.score).filter(x=>x.score>0).map(x=>x.r)}
+function renderResults(list){screen.innerHTML=`<button class="back" onclick="home()">→ برگشت</button><h1>پیشنهادهای امشب 🍽️</h1><div class="sub">برای ${people} نفر • ${[...selected].join("، ")}</div>${list.length?list.map(card).join(""):"<div class='empty'>غذای مناسبی پیدا نکردیم. مواد بیشتری انتخاب کن.</div>"}`}
+function card(r){let fav=favorites.has(r.name);return `<div class="recipe" onclick="detail('${r.name}')"><div class="pic">${r.e}</div><div style="flex:1"><b>${r.name}</b><div class="meta">⏱️ ${r.time} دقیقه • ${r.diff} • 💰 ${r.cost}</div><span class="tag">✓ ${r.tags.filter(x=>selected.has(x)).length} ماده موجود</span></div><button class="heart" onclick="event.stopPropagation();fav('${r.name}')">${fav?"❤️":"♡"}</button></div>`}
+function detail(name){let r=recipes.find(x=>x.name==name);screen.innerHTML=`<button class="back" onclick="suggest()">→ پیشنهادها</button><div class="hero"><div style="font-size:65px">${r.e}</div><h1>${r.name}</h1><p>⏱️ ${r.time} دقیقه • 👨‍👩‍👧 ${people} نفر • ${r.diff}</p></div><div class="card"><div class="label">🧺 مواد لازم</div>${r.ing.map(i=>`<div style="font-size:12px;padding:5px 0">✓ ${i}${selected.has(i)?"":"  ⚠️"}</div>`).join("")}</div><div class="card"><div class="label">👨‍🍳 مراحل پخت</div>${r.steps.map((s,i)=>`<div class="step"><div class="stepno">${i+1}</div><div class="steptext">${s}</div></div>`).join("")}</div><button class="primary" onclick="addShopping('${r.name}')">🛒 افزودن مواد کمبود به لیست خرید</button>`}
+function fav(name){favorites.has(name)?favorites.delete(name):favorites.add(name);save();showTab("favorites")}
+function favorites(){let list=recipes.filter(r=>favorites.has(r.name));screen.innerHTML=`<h1>❤️ علاقه‌مندی‌ها</h1>${list.length?list.map(card).join(""):"<div class='empty'>هنوز غذایی ذخیره نکردی.</div>"}`}
+function shopping(){screen.innerHTML=`<h1>🛒 لیست خرید</h1><div class="sub">موادی که برای غذاها کم داری اینجا جمع می‌شوند.</div>${shopping.size?[...shopping].map(x=>`<div class="card"><label style="font-size:13px"><input type="checkbox" onchange="removeShop('${x}')"> ${x}</label></div>`).join(""):"<div class='empty'>لیست خریدت خالیه.</div>"}`}
+function addShopping(name){let r=recipes.find(x=>x.name==name);r.ing.filter(i=>!selected.has(i)).forEach(i=>shopping.add(i));save();showTab("shopping")}
+function removeShop(x){shopping.delete(x);save();shopping()}
+function search(){screen.innerHTML=`<h1>🔎 جستجوی غذا</h1><input id="q" placeholder="مثلاً کوکو، مرغ، برنج..." oninput="doSearch()"><div id="searchList" style="margin-top:14px"></div>`;doSearch()}
+function doSearch(){let q=(document.getElementById("q")?.value||"").trim();let list=recipes.filter(r=>!q||r.name.includes(q)||r.tags.some(x=>x.includes(q)));document.getElementById("searchList").innerHTML=list.map(card).join("")}
+showTab("home");
+</script></body></html>
